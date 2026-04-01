@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دودو 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rose:#e8507a;--deep-rose:#c03060;--gold:#d4a843;--cream:#fff8f9;--dark:#2d1520;--petal:#f9c8d8}
+body{background:linear-gradient(135deg,#1a0a10 0%,#2d0f1c 40%,#1a0a10 100%);min-height:100vh;font-family:'Tajawal',sans-serif;color:#fce4ec;overflow-x:hidden}
+
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}40%{transform:scale(0.95)}60%{transform:scale(1.1)}}
+@keyframes starTwinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes confetti{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(600px) rotate(720deg);opacity:0}}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.page{display:none;min-height:100vh;position:relative;padding:20px;animation:fadeIn .8s ease}
+.page.active{display:block}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:fixed;background:#fff;border-radius:50%;animation:starTwinkle 2s infinite}
+.content{position:relative;z-index:1;max-width:480px;margin:0 auto}
+
+/* PAGE 1 */
+.site-name{font-family:'Dancing Script',cursive;font-size:clamp(42px,10vw,64px);color:var(--gold);text-align:center;text-shadow:0 0 30px rgba(212,168,67,.6);animation:pulse 2s infinite;letter-spacing:3px;padding-top:30px}
+.site-icons{text-align:center;font-size:28px;margin:10px 0;letter-spacing:8px}
+.welcome-card{background:rgba(255,255,255,.05);border:1px solid rgba(232,80,122,.3);border-radius:20px;padding:24px;text-align:center;margin:16px 0}
+.welcome-main{font-size:22px;line-height:2}
+.name-highlight{font-family:'Dancing Script',cursive;color:var(--rose);font-size:28px}
+.heart-wrap{text-align:center;margin:30px auto;cursor:pointer;width:200px;height:200px;position:relative;display:block;margin:20px auto}
+.big-heart{font-size:130px;display:block;animation:heartBeat 1.5s infinite;filter:drop-shadow(0 0 20px rgba(232,80,122,.8));line-height:1;text-align:center}
+.heart-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Dancing Script',cursive;font-size:17px;color:#fff;text-align:center;font-weight:700;pointer-events:none;white-space:nowrap}
+.click-hint{font-family:'Dancing Script',cursive;color:rgba(252,228,236,.7);font-size:16px;text-align:center;animation:pulse 2s infinite}
+.explore-label{font-family:'Dancing Script',cursive;color:rgba(252,228,236,.6);font-size:16px;text-align:center;margin-bottom:4px}
+
+/* PAGE 2 */
+.page-title{font-family:'Dancing Script',cursive;font-size:clamp(28px,7vw,38px);color:var(--gold);text-align:center;margin-bottom:16px;padding-top:20px}
+.love-bars{background:rgba(255,255,255,.05);border:1px solid rgba(232,80,122,.3);border-radius:20px;padding:20px;margin:12px 0}
+.bar-item{margin-bottom:18px}
+.bar-label{color:#fce4ec;font-size:15px;margin-bottom:7px;display:flex;justify-content:space-between}
+.bar-track{background:rgba(255,255,255,.1);border-radius:50px;height:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+.ghada-section{text-align:center;margin:20px 0}
+.ghada-avatar{width:150px;height:150px;border-radius:50%;border:4px solid var(--rose);margin:0 auto 14px;background:linear-gradient(135deg,var(--deep-rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:56px;animation:float 3s ease-in-out infinite;box-shadow:0 0 30px rgba(232,80,122,.5)}
+.ghada-name{font-family:'Dancing Script',cursive;font-size:34px;color:var(--rose)}
+.ghada-caption{font-family:'Dancing Script',cursive;font-size:20px;color:var(--gold);margin-top:6px}
+
+/* PAGE 3 */
+.story-box{background:rgba(255,255,255,.04);border-right:4px solid var(--rose);border-radius:16px 0 0 16px;padding:22px;margin-bottom:18px}
+.story-text{color:#fce4ec;font-size:17px;line-height:2.1;font-style:italic}
+.poem-box{background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.35);border-radius:20px;padding:22px;text-align:center}
+.poem-line{font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);color:var(--gold);line-height:2.4;display:block}
+.poem-div{color:var(--rose);font-size:18px;display:block;margin:2px 0}
+.divider{text-align:center;color:rgba(232,80,122,.4);margin:14px 0;font-size:20px;letter-spacing:8px}
+
+/* PAGE 4 */
+.confession-item{background:rgba(255,255,255,.04);border:1px solid rgba(232,80,122,.2);border-radius:14px;padding:16px 18px;margin-bottom:14px;display:flex;align-items:flex-start;gap:12px;animation:rise .5s ease forwards;opacity:0}
+.conf-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.conf-text{color:#fce4ec;font-size:16px;line-height:1.7}
+.gift-section{text-align:center;margin:24px 0}
+.gift-hint{font-family:'Dancing Script',cursive;color:rgba(252,228,236,.7);font-size:16px;margin-bottom:14px}
+.gift-btn{background:linear-gradient(135deg,var(--deep-rose),var(--rose));border:none;border-radius:50px;padding:16px 44px;color:#fff;font-size:18px;font-family:'Dancing Script',cursive;cursor:pointer;box-shadow:0 0 30px rgba(232,80,122,.5);animation:pulse 2s infinite;transition:transform .2s}
+.gift-btn:hover{transform:scale(1.05)}
+
+/* PAGE 5 */
+.p5-content{text-align:center;padding-top:20px}
+.proposal-photo{width:170px;height:170px;border-radius:50%;border:5px solid var(--gold);margin:0 auto 16px;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 0 40px rgba(212,168,67,.6);animation:float 3s ease-in-out infinite}
+.love-decl{font-family:'Dancing Script',cursive;font-size:28px;color:var(--gold);margin:10px 0}
+.love-sub{font-family:'Dancing Script',cursive;font-size:18px;color:var(--rose);margin-bottom:10px}
+.big-ring{font-size:64px;display:block;margin:12px 0;animation:float 2s ease-in-out infinite}
+.question{font-family:'Dancing Script',cursive;font-size:clamp(28px,8vw,40px);color:#fff;margin:18px 0;text-shadow:0 0 20px rgba(232,80,122,.8)}
+.ans-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.yes-btn{background:linear-gradient(135deg,var(--rose),var(--deep-rose));border:none;border-radius:50px;padding:16px 50px;color:#fff;font-size:22px;font-family:'Dancing Script',cursive;cursor:pointer;box-shadow:0 0 25px rgba(232,80,122,.6);transition:transform .2s}
+.yes-btn:hover{transform:scale(1.1)}
+.no-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:16px 50px;color:rgba(255,255,255,.5);font-size:22px;font-family:'Dancing Script',cursive;cursor:pointer;position:relative;transition:all .2s}
+
+/* YES Celebration */
+.yes-cel{display:none;text-align:center;padding:20px 10px}
+.yes-cel.show{display:block;animation:fadeIn .6s ease}
+.yes-title{font-family:'Dancing Script',cursive;font-size:clamp(32px,8vw,46px);color:var(--gold);animation:heartBeat 1s infinite;line-height:1.3}
+.yes-sub-text{font-family:'Dancing Script',cursive;font-size:clamp(18px,5vw,24px);color:#fce4ec;margin:14px 0;line-height:1.9}
+.cel-icons{font-size:36px;margin:14px 0;letter-spacing:8px;animation:pulse 1s infinite}
+.big-cel-heart{font-size:90px;display:block;margin:10px 0;animation:heartBeat .8s infinite}
+
+/* NAV BTN */
+.nav-btn{display:block;margin:20px auto 24px;background:linear-gradient(135deg,var(--rose),var(--deep-rose));border:none;border-radius:50px;padding:14px 44px;color:#fff;font-size:17px;font-family:'Dancing Script',cursive;cursor:pointer;box-shadow:0 0 20px rgba(232,80,122,.4);transition:all .3s}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,80,122,.6)}
+
+.confetti-layer{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.cf{position:fixed;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="stars" id="starsLayer"></div>
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="content">
+  <div class="site-name">دودو</div>
+  <div class="site-icons">💕 💍 💋 🤗</div>
+
+  <div class="welcome-card">
+    <div class="welcome-main">
+      أهلاً <span class="name-highlight">غادة</span> 🌹<br>
+      <span style="font-size:16px;color:rgba(252,228,236,.7)">أنا ميدو... وعندي حاجة محتاج أقولهالك من زمان</span>
+    </div>
+  </div>
+
+  <div class="explore-label">تعالي نكتشف قلب ميدو ✨</div>
+  <div class="heart-wrap" onclick="explodeHeart()">
+    <span class="big-heart">🩷</span>
+    <div class="heart-label">قلب<br>ميدو</div>
+  </div>
+  <p class="click-hint">✨ اضغطي على القلب ✨</p>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="content">
+  <div class="page-title">نحنا في قلب ميدو 💕</div>
+
+  <div class="love-bars">
+    <div class="bar-item">
+      <div class="bar-label"><span>💝 حبه لغادة</span><span style="color:var(--rose)">∞%</span></div>
+      <div class="bar-track"><div class="bar-fill bf" style="width:0" data-w="100%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span>🌹 إخلاصه ليها</span><span style="color:var(--rose)">100%</span></div>
+      <div class="bar-track"><div class="bar-fill bf" style="width:0" data-w="100%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span>✨ طموحه بسببها</span><span style="color:var(--rose)">99%</span></div>
+      <div class="bar-track"><div class="bar-fill bf" style="width:0" data-w="99%"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label"><span>💍 استعداده للزواج</span><span style="color:var(--rose)">💯%</span></div>
+      <div class="bar-track"><div class="bar-fill bf" style="width:0" data-w="100%"></div></div>
+    </div>
+  </div>
+
+  <div class="ghada-section">
+    <div class="ghada-avatar">🌹</div>
+    <div class="ghada-name">غادة 💕</div>
+    <div class="ghada-caption">هذا كل ميدو</div>
+  </div>
+
+  <button class="nav-btn" onclick="goPage(3)">تعالي نكتشف السر ▼</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="content">
+  <div class="page-title">حكاية ميدو 📖</div>
+
+  <div class="story-box">
+    <div class="story-text">
+      ميدو كان ميت... كان لا يوجد به روح أو قلب<br><br>
+      ومع تعرفه عليكِ أصبح كل شيء عكس الماضي<br><br>
+      أصبح طموحه أقوى من أي أحد<br>
+      أصبح لا يرضى شيئاً غيركِ 💕
+    </div>
+  </div>
+
+  <div class="divider">~ ✨ ~</div>
+
+  <div class="poem-box">
+    <span class="poem-line">بحبكِ من أعماق قلبي يا غادة</span>
+    <span class="poem-div">🌹</span>
+    <span class="poem-line">حبكِ ملأ حياتي بالنور والسعادة</span>
+    <span class="poem-div">💕</span>
+    <span class="poem-line">عيونكِ زي النجوم في الليل البهي</span>
+    <span class="poem-div">✨</span>
+    <span class="poem-line">وابتسامتكِ تحيي فيّ كل ما هو حي</span>
+    <span class="poem-div">🌹</span>
+    <span class="poem-line">مش هلاقي كلام يوصف جمالكِ</span>
+    <span class="poem-div">💋</span>
+    <span class="poem-line">أنتِ أغلى من الدنيا كلها وأكتر</span>
+    <span class="poem-div">💝</span>
+    <span class="poem-line">من يوم ما شوفتكِ حياتي اتغيرت</span>
+    <span class="poem-div">🤗</span>
+    <span class="poem-line">وقلبي من غيركِ ما عرفش يعيش</span>
+  </div>
+
+  <button class="nav-btn" onclick="goPage(4)">تعالي نكتشف السؤال ▼</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<div class="content">
+  <div class="page-title">ميدو بجد بيحبكِ 💕</div>
+
+  <div id="confList">
+    <div class="confession-item" style="animation-delay:.1s">
+      <span class="conf-icon">💝</span>
+      <span class="conf-text">ميدو بجد بيحبكِ مش كلام</span>
+    </div>
+    <div class="confession-item" style="animation-delay:.3s">
+      <span class="conf-icon">🌍</span>
+      <span class="conf-text">ميدو مستعد يواجه العالم... بس وانتِ معاه</span>
+    </div>
+    <div class="confession-item" style="animation-delay:.5s">
+      <span class="conf-icon">⭐</span>
+      <span class="conf-text">مستعد يقف للكون كله... بس وانتِ جنبه</span>
+    </div>
+    <div class="confession-item" style="animation-delay:.7s">
+      <span class="conf-icon">🏠</span>
+      <span class="conf-text">ميدو عايزكِ تعيشي حياتكِ معاه</span>
+    </div>
+    <div class="confession-item" style="animation-delay:.9s">
+      <span class="conf-icon">💖</span>
+      <span class="conf-text">مش عايز أي حد غيركِ... ميدو بعشقكِ</span>
+    </div>
+  </div>
+
+  <div class="gift-section">
+    <div class="gift-hint">🎁 في هدية بتنتظركِ...</div>
+    <button class="gift-btn" onclick="goPage(5)">اضغطي على الهدية 🎁</button>
+  </div>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<div class="content">
+  <div class="p5-content" id="proposalSection">
+    <div class="proposal-photo">💕</div>
+    <div class="love-decl">I LOVE YOU My Life</div>
+    <div class="love-sub">أنتِ دنيتي وروحي وكل حياتي 💕</div>
+    <span class="big-ring">💍</span>
+    <div class="question">تتزوجيني؟ 💍</div>
+    <div class="ans-btns">
+      <button class="yes-btn" onclick="sayYes()">نعم 💕</button>
+      <button class="no-btn" id="noBtn" onmouseover="runAway(this)" ontouchstart="runAway(this)">لا</button>
+    </div>
+  </div>
+
+  <div class="yes-cel" id="yesCel">
+    <div class="cel-icons">💕 💍 💋 🎊 💝 🌹</div>
+    <div class="yes-title">ميدو بيحبكِ أكتر من الدنيا! 💕</div>
+    <span class="big-cel-heart">💕</span>
+    <div class="yes-sub-text">
+      أنتِ دنيتي وموطني<br>
+      أنتِ كل حاجة في قلبي<br>
+      💍 وعد ميدو يحبكِ للأبد 💍
+    </div>
+    <div class="cel-icons">🎊 💒 🌹 🥂 💐 ✨</div>
+    <div class="yes-sub-text" style="color:var(--gold)">معاكِ يا غادة... حياتي كاملة ❤️</div>
+    <div class="cel-icons">💕 💍 💋 🤗 💝 🌹</div>
+  </div>
+</div>
+</div>
+
+<script>
+// Stars
+(function(){
+  const c=document.getElementById('starsLayer');
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s`;
+    c.appendChild(s);
+  }
+})();
+
+function fireConfetti(n,emojis){
+  const cl=document.getElementById('confettiLayer');
+  cl.innerHTML='';
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');
+    h.className='cf';
+    h.style.cssText=`font-size:${15+Math.random()*30}px;left:${Math.random()*100}%;top:-40px;animation:confetti ${2+Math.random()*3}s linear forwards;animation-delay:${Math.random()*1.5}s`;
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    cl.appendChild(h);
+  }
+  setTimeout(()=>cl.innerHTML='',5000);
+}
+
+function explodeHeart(){
+  fireConfetti(30,['💕','💖','💍','🌹','✨','💝']);
+  setTimeout(()=>goPage(2),900);
+}
+
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('p'+n);
+  pg.classList.add('active');
+  window.scrollTo(0,0);
+  if(n===2) setTimeout(animateBars,300);
+  if(n===4) setTimeout(animateConf,200);
+}
+
+function animateBars(){
+  document.querySelectorAll('.bf').forEach((b,i)=>{
+    setTimeout(()=>{
+      b.style.transition='width 1.4s ease';
+      b.style.width=b.dataset.w;
+    },i*250);
+  });
+}
+
+function animateConf(){
+  document.querySelectorAll('.confession-item').forEach(c=>{
+    c.style.opacity='1';
+  });
+}
+
+function sayYes(){
+  document.getElementById('proposalSection').style.display='none';
+  document.getElementById('yesCel').classList.add('show');
+  fireConfetti(60,['💕','💍','🌹','💖','🎊','✨','💝','💒','💐','🥂']);
+  setTimeout(()=>fireConfetti(40,['💕','💍','🌹','💖','🎊','✨']),3000);
+}
+
+function runAway(btn){
+  const maxX=window.innerWidth-120;
+  const maxY=window.innerHeight-80;
+  btn.style.position='fixed';
+  btn.style.left=Math.max(10,Math.random()*maxX)+'px';
+  btn.style.top=Math.max(60,Math.random()*maxY)+'px';
+  btn.style.zIndex='500';
+}
+</script>
+</body>
+</html>
